@@ -1,15 +1,32 @@
-# SignalScreen
+<p align="center">
+  <img src="docs/images/readme/icon.svg" width="132" alt="SignalScreen icon">
+</p>
 
-Set of functions for **visual interpretation of 1D neural networks compatible with Tensorflow 2.0**.
-The set provides 3 different approaches:
-* [Occlusion sensitivity](https://arxiv.org/abs/1311.2901)
-* [Saliency maps](https://arxiv.org/abs/1312.6034)
-* [Grad-CAM](https://arxiv.org/abs/1610.02391)
+<h1 align="center">SignalScreen</h1>
+
+<p align="center">
+  See which parts of a one-dimensional signal influence a TensorFlow prediction.
+</p>
+
+<p align="center">
+  <img alt="Python 3" src="https://img.shields.io/badge/Python-3-3776AB?logo=python&amp;logoColor=white">
+  <img alt="TensorFlow 2.x" src="https://img.shields.io/badge/TensorFlow-2.x-DB6700?logo=tensorflow&amp;logoColor=white">
+  <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/License-MIT-228363"></a>
+</p>
+
+## The idea
+
+A classifier gives a score for a whole recording. Which stretch of the signal mattered for that score? Choose a class and compare three views of the same input in the [example notebook](example.ipynb).
+
+| Method | What to look for |
+| --- | --- |
+| [Occlusion sensitivity](https://arxiv.org/abs/1311.2901) | Where does the score change when you replace a window of samples with zeros? |
+| [Saliency maps](https://arxiv.org/abs/1312.6034) | Which input samples have the strongest local gradients? |
+| [Grad-CAM](https://arxiv.org/abs/1610.02391) | Which regions stand out in the class-weighted convolutional features? |
 
 ## Installation
 
-Meanwhile, the library is not available with pip install. Download the two files "_signal_screen.py_" and 
-"_signal_screen_tools.py_", and you should be good to go. 
+Copy [signal_screen.py](signal_screen.py) and [signal_screen_tools.py](signal_screen_tools.py) into your project. Keep the two files together so Python can import both modules.
 
 **Tested for configuration:**
 * Tensorflow 2.3.2
@@ -58,7 +75,7 @@ for c, row, ax, title in zip(range(number_of_classes), examples_to_visualise, ax
 plt.show()
 ```
 
-![Occlussion sensitivity](images/occlusion_sensitivity.png)
+![Occlusion sensitivity across the input signal](images/occlusion_sensitivity.png)
 
 ### Saliency maps
 
@@ -87,7 +104,7 @@ for c, row, ax, title in zip(range(number_of_classes), examples_to_visualise, ax
 plt.show()
 ```
 
-![Occlussion sensitivity](images/saliency_map.png)
+![Saliency map over the input signal](images/saliency_map.png)
 
 ### Grad-CAM
 ```python
@@ -118,10 +135,9 @@ for c, row, ax, title in zip(range(number_of_classes), examples_to_visualise, ax
 plt.show()
 ```
 
-![Occlussion sensitivity](images/grad_cam.png)
+![Grad-CAM over the input signal](images/grad_cam.png)
 
 
-### [For whole example and explanation visit jupiter notebook "example.ipynb"](example.ipynb)
 
 ## References:
 * [Occlusion sensitivity - "Visualizing and Understanding Convolutional Networks" by Matthew D Zeiler, Rob Fergus](https://arxiv.org/abs/1311.2901)
@@ -132,4 +148,3 @@ plt.show()
 * [SHAP](https://github.com/slundberg/shap) - A game theoretic approach to explain the output of any machine learning model
 * [tf-explain](https://github.com/sicara/tf-explain) - Interpretability Methods for tf.keras models with Tensorflow 2.x
 * [tf-keras-vis](https://github.com/keisen/tf-keras-vis) - Neural network visualization toolkit for tf.keras
-
